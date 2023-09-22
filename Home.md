@@ -4,4 +4,4 @@ In the quirky realm of finance, a mysterious Bill-ionaire left behind an intrigu
 
 Wireframe:
 
-https://appacademy-open-assets.s3.us-west-1.amazonaws.com/Modular-Curriculum/content/week-16/AirBnB+MVP+Wireframes.pdf
+[Dev Wireframe](https://appacademy-open-assets.s3.us-west-1.amazonaws.com/Modular-Curriculum/content/week-16/AirBnB+MVP+Wireframes.pdf)

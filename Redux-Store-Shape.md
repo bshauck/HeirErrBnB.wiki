@@ -1,73 +1,150 @@
 ```js
 store = {
-  session: {},
-  spots: {
-    // Notice there are two slices of state within spots. This is to handle your two different routes for getting a spot.
-    // Refer to your API Docs to get more information.
-    allSpots: {
-      [spotId]: {
-        spotData,
-      },
-      // These optional ordered lists are for you to be able to store an order in which you want your data displayed.
-      // you can do this on the frontend instead of in your slice is state which is why it is optional.
-      optionalOrderedList: [],
-    },
-    // Notice singleSpot has more data that the allSpots slice. Review your API Docs for more information.
-    singleSpot: {
-      spotData,
-      SpotImages: [imagesData],
-      Owner: {
-        ownerData,
-      },
-    },
-  },
-  // Again the idea here is two have separate slices for the different data responses you receive from your routes.
-  // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
-  reviews: {
-    // When on a single spot, use the spot slice.
-    spot: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        ReviewImages: [imagesData],
-      },
-      optionalOrderedList: [],
-    },
-    // When on the user's reviews, use the user slice.
-    user: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        Spot: {
-          spotData,
-        },
-        ReviewImages: [imagesData],
-      },
-      optionalOrderedList: [],
-    },
-  },
-  bookings: {
-    user: {
-      [bookingId]: {
-        bookingData,
-        Spot: {
-          spotData,
-        },
-      },
-      optionalOrderedList: [],
-    },
-    // Note here that your responses can actually be different here as well.
-    // HINT: What information should you see if you own this spot? (Refer to API Docs).
-    spot: {
-      [bookingId]: {
-        bookingData,
-      },
-      optionalOrderedList: [],
-    },
-  },
+
+   {
+     session: CD Spot user.spot, CD Review,
+     spots:  // landing, details, CUD Spot
+     reviews: // from all reviews for spot/user; CUD Review
+   //  bookings: // TODO
+     spotImages: // spotdetails only existing, CUD for Spot
+   //  reviewImages: // TODO reviews spot/user; CUD for Review
+   },
+   
+   /* session */ /*
+  {
+    user: current user || null
+    id: // normalized user info
+    {
+     [userId]:
+       { // partial from review reads
+         id,
+         firstName,
+         lastName,
+
+         // additional detail on login (passwords only in db)
+         email,
+         username,
+
+         // additional detail w/ current spots/review/bookings
+         spots: [spotIds,],
+         reviews: [reviewIds,], // all reviews of user
+         bookings: [bookingIds,], // TODO
+         // spotQuery: [landingPageQueryParamString], // TODO
+         // currentPage: 3 // last displayed page of info // TODO
+       }
+    }
+  }
+   
+   /* spots */ 
+   {
+     id:
+       {
+         [spotId]:
+           {
+             id: 1,
+             ownerId: 1,
+             address: "123 Disney Lane",
+             city: "San Francisco",
+             state: "California",
+             country: "United States",
+             lat: 37.7645358,
+             lng: -122.4730327,
+             name: "App Academy",
+             description: "Place where web developers are created",
+             price: 123,
+             previewUrl: "image.jpg",
+             createdAt: "2021-11-19 20:39:36",
+             updatedAt: "2021-11-19 20:39:36",
+             numReviews: 4, // filled in with detailspot
+             avgRating: 4.5, // filled in with detailspot
+
+             // additional info; Details page gets images & reviews
+             // reserve button gets bookings
+             images: [spotImageIds,], // spotDetails
+             reviews: [reviewIds,], // allSpotReviews
+             // bookings: [bookingIds,], // perhaps only ids with future endDates
+           },
+       }
+     // userQuery: { [userId]:[orderedSpotIdsBySomeInterestingCriteriaFromQuery], }
+   }
+   */
+
+   /* reviews */ 
+   {
+     id: // from all reviews for spot/user; CUD Review; D Spot
+       {
+         [reviewId]:
+           {
+             id,
+             userId,
+             spotId,
+             commentary, // renamed review column
+             stars, // 1-5
+
+             // additional details
+             firstName; allUser/SpotReviews;
+             images: [reviewImageIds,] // allSpot/UserReviews
+           },
+       }
+     spotLatest: { [spotId]: [idsOrderedByDescUpdatedDate], } // allSpotReviews
+   }
+   
+
+   /* bookings */ 
+   {
+     id:
+       {
+         [bookingId]:
+           {
+             id,
+             userId,
+             spotId,
+             startDate,
+             endDate,
+             createdAt,
+             updatedAt
+           },
+       }
+     spot: { [spotId]: [idsOrderedBySpotAndAscFutureEndDatePerhaps], }
+     user: { [userId]: [idsOrderedByUserAndAscFutureEndDatePerhaps], }
+   }
+   
+
+/* spotImages */ 
+{  // spotdetails only existing, CUD for Spot
+  id:
+    {
+      [imageId]:
+        {
+          id,
+          spotId,
+          url
+        }
+    }
+  spot:
+    {
+      [spotId]; [imageIds,]
+    }
+}
+
+
+/* reviewImages */ 
+{ 
+  id:
+    {
+      [imageId]:
+        {
+          id,
+          revoewId,
+          url
+        }
+    }
+  review:
+    {
+      [reviewId]; [imageIds,]
+    }
+  }
+}
+
 };
 ```
